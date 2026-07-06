@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiberhavfsizlik — O'zingni himoya qil</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#1a73e8;--blue-light:#e8f0fe;--green:#1e8e3e;--green-light:#e6f4ea;--red:#d93025;--red-light:#fce8e6;--yellow:#f9ab00;--yellow-light:#fef7e0;--text:#111;--text2:#555;--border:#e0e0e0;--bg:#f8f9fa;--white:#fff}
+body{font-family:system-ui,sans-serif;color:var(--text);background:var(--white)}
+a{text-decoration:none;color:inherit}
+
+nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--blue)}
+.nav-logo i{font-size:24px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:14px;color:var(--text2);transition:color 0.2s}
+.nav-links a:hover{color:var(--blue)}
+
+.hero{background:var(--blue-light);padding:80px 5% 60px;text-align:center}
+.hero-badge{display:inline-block;background:var(--white);color:var(--blue);font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;border:1px solid #c5d8fb;margin-bottom:20px}
+.hero h1{font-size:42px;font-weight:800;color:var(--text);margin-bottom:16px;line-height:1.2}
+.hero h1 span{color:var(--blue)}
+.hero p{font-size:17px;color:var(--text2);max-width:520px;margin:0 auto 32px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 28px;border-radius:8px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:opacity 0.2s}
+.btn-primary:hover{opacity:0.88}
+.btn-outline{background:var(--white);color:var(--blue);padding:12px 28px;border-radius:8px;font-size:15px;font-weight:600;border:2px solid var(--blue);cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{background:var(--blue-light)}
+.hero-stats{display:flex;justify-content:center;gap:48px;margin-top:48px;flex-wrap:wrap}
+.hero-stat .num{font-size:32px;font-weight:800;color:var(--blue)}
+.hero-stat .lbl{font-size:13px;color:var(--text2);margin-top:4px}
+
+section{padding:64px 5%}
+.section-label{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-size:30px;font-weight:800;color:var(--text);margin-bottom:10px}
+.section-sub{font-size:16px;color:var(--text2);max-width:500px;line-height:1.6;margin-bottom:40px}
+
+.threats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.threat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color 0.2s}
+.threat-card:hover{border-color:#aaa}
+.threat-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.threat-icon i{font-size:24px}
+.threat-card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.threat-card p{font-size:13px;color:var(--text2);line-height:1.6}
+
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tip-card{display:flex;gap:16px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px;align-items:flex-start}
+.tip-num{font-size:22px;font-weight:800;color:var(--blue);min-width:36px}
+.tip-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.tip-card p{font-size:13px;color:var(--text2);line-height:1.6}
+.tip-badge{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--green-light);color:var(--green)}
+
+.facts-bg{background:var(--bg)}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.fact-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+.fact-card .big{font-size:36px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.fact-card p{font-size:13px;color:var(--text2);line-height:1.5}
+
+.password-section{background:var(--blue-light)}
+.password-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:28px;max-width:560px}
+.pw-row{display:flex;gap:10px;margin-bottom:14px}
+.pw-input{flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none}
+.pw-input:focus{border-color:var(--blue)}
+.pw-btn{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.strength-bar{height:6px;border-radius:3px;background:#eee;margin-bottom:10px;overflow:hidden}
+.strength-fill{height:100%;border-radius:3px;transition:width 0.4s,background 0.4s;width:0}
+.strength-label{font-size:13px;color:var(--text2);margin-bottom:16px}
+.tips-list{display:flex;flex-direction:column;gap:8px}
+.tips-list li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)}
+.tips-list li i{font-size:16px}
+.ok{color:var(--green)}
+.bad{color:var(--red)}
+
+.quiz-section{background:var(--white)}
+.quiz-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:28px;max-width:600px}
+.quiz-q{font-size:16px;font-weight:700;margin-bottom:16px}
+.quiz-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.quiz-opt{padding:12px 16px;border:1px solid var(--border);border-radius:8px;background:var(--white);font-size:14px;cursor:pointer;text-align:left;transition:all 0.2s}
+.quiz-opt:hover{border-color:var(--blue);background:var(--blue-light)}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-light);color:var(--green)}
+.quiz-opt.wrong{border-color:var(--red);background:var(--red-light);color:var(--red)}
+.quiz-feedback{font-size:14px;font-weight:600;padding:12px 16px;border-radius:8px;display:none;margin-bottom:14px}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:var(--green-light);color:var(--green)}
+.quiz-feedback.bad{background:var(--red-light);color:var(--red)}
+.quiz-nav{display:flex;gap:10px;align-items:center}
+.quiz-progress{font-size:13px;color:var(--text2)}
+
+.media-section{background:var(--white)}
+.media-box{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:0;max-width:680px;overflow:hidden}
+.media-screen{position:relative;min-height:300px;background:linear-gradient(135deg,var(--blue-light),#eef4ff)}
+.media-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;opacity:0;transform:translateY(8px);transition:opacity 0.5s,transform 0.5s;pointer-events:none}
+.media-slide.active{opacity:1;transform:translateY(0);pointer-events:auto}
+.media-icon-wrap{width:72px;height:72px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 4px 14px rgba(26,115,232,0.18)}
+.media-icon-wrap i{font-size:34px;color:var(--blue)}
+.media-slide h3{font-size:19px;font-weight:800;margin-bottom:10px;color:var(--text)}
+.media-slide p{font-size:14px;color:var(--text2);line-height:1.7;max-width:440px}
+.media-slide .media-tag{margin-top:14px;font-size:11px;font-weight:700;color:var(--blue);background:var(--white);padding:4px 12px;border-radius:20px}
+.media-controls{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--white);border-top:1px solid var(--border)}
+.media-btn{width:38px;height:38px;min-width:38px;border-radius:50%;background:var(--blue);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:opacity 0.2s}
+.media-btn:hover{opacity:0.88}
+.media-progress{flex:1;height:6px;border-radius:3px;background:#e8eaed;overflow:hidden;cursor:pointer}
+.media-progress-fill{height:100%;width:0;background:var(--blue);border-radius:3px}
+.media-time{font-size:12px;color:var(--text2);min-width:76px;text-align:right;font-variant-numeric:tabular-nums}
+.media-dots{display:flex;gap:6px;padding:14px 20px 0}
+.media-dot{width:6px;height:6px;border-radius:50%;background:#d5dbe3;transition:background 0.3s,width 0.3s}
+.media-dot.active{background:var(--blue);width:16px;border-radius:3px}
+
+footer{background:#111;color:#aaa;text-align:center;padding:32px 5%;font-size:13px}
+footer span{color:var(--blue)}
+
+@media(max-width:600px){
+  .hero h1{font-size:28px}
+  .nav-links{display:none}
+  .hero-stats{gap:24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><i class="ti ti-shield-lock"></i> KiberHimoya</div>
+  <div class="nav-links">
+    <a href="#media">Video</a>
+    <a href="#tahdidlar">Tahdidlar</a>
+    <a href="#himoya">Himoya</a>
+    <a href="#faktlar">Faktlar</a>
+    <a href="#parol">Parol tekshir</a>
+    <a href="#quiz">Test</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge"><i class="ti ti-shield-check"></i> Maktab o'quvchilari uchun</div>
+  <h1>Internetda <span>xavfsiz</span> bo'lishni o'rgan</h1>
+  <p>Har 39 soniyada bir kiberataqa sodir bo'ladi. O'zingni va ma'lumotlaringni himoya qilishni hoziroq o'rgan.</p>
+  <div class="hero-btns">
+    <a href="#himoya"><button class="btn-primary">Himoya usullari</button></a>
+    <a href="#quiz"><button class="btn-outline">Testni boshlash</button></a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">8T$</div><div class="lbl">Yillik zarar</div></div>
+    <div class="hero-stat"><div class="num">39s</div><div class="lbl">Har bir ataqa orasida</div></div>
+    <div class="hero-stat"><div class="num">60%</div><div class="lbl">Ta'qibga uchragan o'smirlar</div></div>
+    <div class="hero-stat"><div class="num">1#</div><div class="lbl">Parol: "123456"</div></div>
+  </div>
+</div>
+
+<section id="media" class="media-section">
+  <div class="section-label">2 daqiqalik taqdimot</div>
+  <div class="section-title">Kiberxavfsizlik — 2 daqiqada</div>
+  <div class="section-sub">Pastdagi tugmani bosib, aynan 2 daqiqa davom etadigan qisqa taqdimotni tomosha qiling.</div>
+  <div class="media-box">
+    <div class="media-screen" id="media-screen">
+      <div class="media-slide active" data-i="0">
+        <div class="media-icon-wrap"><i class="ti ti-alert-triangle"></i></div>
+        <h3>Nega bu muhim?</h3>
+        <p>Har 39 soniyada bitta kiberataqa sodir bo'ladi va bu dunyoga yiliga 8 trillion dollardan ortiq zarar keltiradi. Har birimiz nishon bo'lishimiz mumkin.</p>
+        <span class="media-tag">1 / 6</span>
+      </div>
+      <div class="media-slide" data-i="1">
+        <div class="media-icon-wrap"><i class="ti ti-key"></i></div>
+        <h3>Kuchli parol yarating</h3>
+        <p>Kamida 12 ta belgi, katta-kichik harf, raqam va maxsus belgidan foydalaning. Har bir sayt uchun alohida parol tanlang.</p>
+        <span class="media-tag">2 / 6</span>
+      </div>
+      <div class="media-slide" data-i="2">
+        <div class="media-icon-wrap"><i class="ti ti-fish"></i></div>
+        <h3>Fishingni tanib oling</h3>
+        <p>"Sovg'a yutdingiz" yoki "Akkounting bloklanadi" kabi xabarlarga ishonmang va shubhali havolalarni bosmang.</p>
+        <span class="media-tag">3 / 6</span>
+      </div>
+      <div class="media-slide" data-i="3">
+        <div class="media-icon-wrap"><i class="ti ti-shield-check"></i></div>
+        <h3>2FA ni yoqing</h3>
+        <p>Ikki bosqichli tasdiqlash — parolingiz o'g'irlansa ham, akkountingiz telefoningizdagi kod bilan himoyalanadi.</p>
+        <span class="media-tag">4 / 6</span>
+      </div>
+      <div class="media-slide" data-i="4">
+        <div class="media-icon-wrap"><i class="ti ti-user-off"></i></div>
+        <h3>Ijtimoiy tarmoqda ehtiyot bo'ling</h3>
+        <p>Manzil, maktab va telefon raqamingizni ommaviy qo'ymang. Notanish odamlarning do'stlik so'rovlarini qabul qilmang.</p>
+        <span class="media-tag">5 / 6</span>
+      </div>
+      <div class="media-slide" data-i="5">
+        <div class="media-icon-wrap"><i class="ti ti-refresh"></i></div>
+        <h3>Qurilmangizni yangilab turing</h3>
+        <p>Yangilanishlar ko'pincha xavfsizlik tuzatmalarini o'z ichiga oladi. Endi pastdagi testda bilimingizni sinab ko'ring!</p>
+        <span class="media-tag">6 / 6</span>
+      </div>
+    </div>
+    <div class="media-dots" id="media-dots"></div>
+    <div class="media-controls">
+      <button class="media-btn" id="media-playbtn" onclick="toggleMedia()"><i class="ti ti-player-play-filled" id="media-playicon"></i></button>
+      <div class="media-progress" id="media-progress" onclick="seekMedia(event)"><div class="media-progress-fill" id="media-progress-fill"></div></div>
+      <span class="media-time" id="media-time">0:00 / 2:00</span>
+    </div>
+  </div>
+</section>
+
+<section id="tahdidlar">
+  <div class="section-label">Xavflar</div>
+  <div class="section-title">Asosiy tahdidlar</div>
+  <div class="section-sub">Internetda seni kutayotgan asosiy xavflarni bilib ol.</div>
+  <div class="threats-grid">
+    <div class="threat-card">
+      <div class="threat-icon" style="background:var(--red-light)"><i class="ti ti-fish" style="color:var(--red)"></i></div>
+      <h3>Fishing</h3>
+      <p>Soxta saytlar va xabarlar orqali shaxsiy ma'lumotlaringni o'g'irlashga urinish. "Siz g'olib bo'ldingiz!" kabi yolg'on xabarlar.</p>
+    </div>
+    <div class="threat-card">
+      <div class="threat-icon" style="background:var(--yellow-light)"><i class="ti ti-key" style="color:var(--yellow)"></i></div>
+      <h3>Zaif parollar</h3>
+      <p>"123456" yoki "qwerty" kabi oddiy parollar bir soniyada buziladi. Ko'pchilik bir xil parolni hamma joyda ishlatadi.</p>
+    </div>
+    <div class="threat-card">
+      <div class="threat-icon" style="background:var(--red-light)"><i class="ti ti-virus" style="color:var(--red)"></i></div>
+      <h3>Viruslar</h3>
+      <p>Noma'lum saytlardan yuklab olingan fayllar qurilmangizga zarar yetkazishi yoki ma'lumotlaringizni o'g'irlashi mumkin.</p>
+    </div>
+    <div class="threat-card">
+      <div class="threat-icon" style="background:var(--blue-light)"><i class="ti ti-user-off" style="color:var(--blue)"></i></div>
+      <h3>Onlayn ta'qib</h3>
+      <p>Ijtimoiy tarmoqlarda notanish odamlarning xabarlar yuborishi yoki shaxsiy ma'lumotlaringizni suiiste'mol qilishi.</p>
+    </div>
+    <div class="threat-card">
+      <div class="threat-icon" style="background:var(--yellow-light)"><i class="ti ti-wifi-off" style="color:var(--yellow)"></i></div>
+      <h3>Xavfli Wi-Fi</h3>
+      <p>Bepul ochiq Wi-Fi tarmoqlar orqali bank yoki ijtimoiy tarmoq ma'lumotlaringiz o'g'irlanishi mumkin.</p>
+    </div>
+    <div class="threat-card">
+      <div class="threat-icon" style="background:var(--red-light)"><i class="ti ti-lock-open" style="color:var(--red)"></i></div>
+      <h3>Ma'lumot o'g'irlash</h3>
+      <p>Isming, surating, manziling ijtimoiy tarmoqlarda ommaviy bo'lsa, firibgarlar ulardan foydalanishi mumkin.</p>
+    </div>
+  </div>
+</section>
+
+<section id="himoya" style="background:var(--bg)">
+  <div class="section-label">Himoya</div>
+  <div class="section-title">O'zingni qanday himoya qilish kerak?</div>
+  <div class="section-sub">Quyidagi oddiy qoidalarga amal qilsang, internetda xavfsiz bo'lasan.</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <div>
+        <h3>Kuchli parol yarat</h3>
+        <p>Kamida 12 belgi, harf + raqam + maxsus belgi. Har bir sayt uchun alohida parol.</p>
+        <span class="tip-badge"><i class="ti ti-check"></i> Eng muhim qadam</span>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <div>
+        <h3>2FA ni yoq</h3>
+        <p>Ikki bosqichli tasdiqlash — paroldan tashqari telefonga kod keladi. Telegram, Google da mavjud.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <div>
+        <h3>https:// tekshir</h3>
+        <p>Sayt manzilida "s" harfi xavfsizlik belgisi. Http (s'siz) saytlarga ma'lumot kirgazma.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <div>
+        <h3>Shubhali havolalarni bosma</h3>
+        <p>"Sovg'a yutdingiz" yoki "Akkounting bloklanadi" kabi xabarlarga ishonma, havolani bosma.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">05</div>
+      <div>
+        <h3>Ijtimoiy tarmoqda ehtiyot bo'l</h3>
+        <p>Manzil, maktab va telefon raqamingni ommaviy qo'yma. Notanish odamlarni qabul qilma.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">06</div>
+      <div>
+        <h3>Qurilmani yangilab tur</h3>
+        <p>Telefon va kompyuter yangilanishlari ko'pincha xavfsizlik tuzatmalarini o'z ichiga oladi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faktlar" class="facts-bg">
+  <div class="section-label">Statistika</div>
+  <div class="section-title">Qiziqarli faktlar</div>
+  <div class="section-sub">Bu raqamlar seni hayratlantirar.</div>
+  <div class="facts-grid">
+    <div class="fact-card">
+      <div class="big">39s</div>
+      <p>Har 39 soniyada bitta kiberataqa sodir bo'ladi</p>
+    </div>
+    <div class="fact-card">
+      <div class="big">8T$</div>
+      <p>2023-yilda kiberjinoyatchilik keltirgan zarar</p>
+    </div>
+    <div class="fact-card">
+      <div class="big">60%</div>
+      <p>O'smirlarning onlayn ta'qib yoki firibgarlikka uchrashi</p>
+    </div>
+    <div class="fact-card">
+      <div class="big">#1</div>
+      <p>"123456" — hamon dunyodagi eng ko'p ishlatiladigan parol</p>
+    </div>
+    <div class="fact-card">
+      <div class="big">95%</div>
+      <p>Kiberataqalarning asosiy sababi — inson xatosi</p>
+    </div>
+    <div class="fact-card">
+      <div class="big">3.4B</div>
+      <p>Har kuni yuborilayotgan fishing xabarlar soni</p>
+    </div>
+  </div>
+</section>
+
+<section id="parol" class="password-section">
+  <div class="section-label">Interaktiv</div>
+  <div class="section-title">Parolingni tekshir</div>
+  <div class="section-sub">Paroling qanchalik kuchli ekanini bilib ol.</div>
+  <div class="password-box">
+    <div class="pw-row">
+      <input class="pw-input" type="password" id="pw-input" placeholder="Parolingizni kiriting..." oninput="checkPw()">
+      <button class="pw-btn" onclick="togglePw()"><i class="ti ti-eye" id="eye-icon"></i></button>
+    </div>
+    <div class="strength-bar"><div class="strength-fill" id="sw"></div></div>
+    <div class="strength-label" id="sl">Parol kuchini ko'rish uchun yozing...</div>
+    <ul class="tips-list" id="pw-tips">
+      <li id="t1"><i class="ti ti-circle bad"></i> Kamida 8 ta belgi</li>
+      <li id="t2"><i class="ti ti-circle bad"></i> Katta harf (A-Z)</li>
+      <li id="t3"><i class="ti ti-circle bad"></i> Kichik harf (a-z)</li>
+      <li id="t4"><i class="ti ti-circle bad"></i> Raqam (0-9)</li>
+      <li id="t5"><i class="ti ti-circle bad"></i> Maxsus belgi (!@#$...)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="quiz" class="quiz-section">
+  <div class="section-label">Test</div>
+  <div class="section-title">Bilimingni sinab ko'r</div>
+  <div class="section-sub">15 ta savol — har safar saytga kirganda savollar yangilanadi. Nechta to'g'ri javob berasan?</div>
+  <div class="quiz-box">
+    <div class="quiz-q" id="qq"></div>
+    <div class="quiz-opts" id="qo"></div>
+    <div class="quiz-feedback" id="qf"></div>
+    <div class="quiz-nav">
+      <button class="btn-primary" id="qnext" onclick="nextQ()" style="display:none">Keyingi savol</button>
+      <span class="quiz-progress" id="qp"></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Maktab o'quvchilari uchun <span>KiberHimoya</span> sayti &copy; 2024</p>
+  <p style="margin-top:8px">To'xta — O'yla — Keyin bos!</p>
+</footer>
+
+<script>
+function togglePw(){
+  const i=document.getElementById('pw-input');
+  const e=document.getElementById('eye-icon');
+  if(i.type==='password'){i.type='text';e.className='ti ti-eye-off';}
+  else{i.type='password';e.className='ti ti-eye';}
+}
+function checkPw(){
+  const v=document.getElementById('pw-input').value;
+  const checks=[v.length>=8,/[A-Z]/.test(v),/[a-z]/.test(v),/[0-9]/.test(v),/[^A-Za-z0-9]/.test(v)];
+  const ids=['t1','t2','t3','t4','t5'];
+  let score=checks.filter(Boolean).length;
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    const icon=el.querySelector('i');
+    if(checks[i]){icon.className='ti ti-circle-check ok';}
+    else{icon.className='ti ti-circle bad';}
+  });
+  const fill=document.getElementById('sw');
+  const label=document.getElementById('sl');
+  const colors=['#d93025','#f9ab00','#f9ab00','#1e8e3e','#1a73e8'];
+  const labels=['Juda zaif','Zaif','O\'rtacha','Kuchli','Juda kuchli'];
+  if(!v){fill.style.width='0';label.textContent='Parol kuchini ko\'rish uchun yozing...';return;}
+  fill.style.width=(score*20)+'%';
+  fill.style.background=colors[score-1]||'#eee';
+  label.textContent=labels[score-1]||'';
+}
+
+/* ---- 2 daqiqalik media pleyer ---- */
+const MEDIA_TOTAL=120000; // 2 daqiqa (millisekund)
+const MEDIA_SLIDE_LEN=MEDIA_TOTAL/6;
+let mediaElapsed=0, mediaRunning=false, mediaTimer=null, mediaCurSlide=0;
+const mediaDotsEl=document.getElementById('media-dots');
+for(let i=0;i<6;i++){
+  const d=document.createElement('div');
+  d.className='media-dot'+(i===0?' active':'');
+  mediaDotsEl.appendChild(d);
+}
+function fmtTime(ms){
+  const s=Math.floor(ms/1000);
+  return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+function updateMediaUI(){
+  document.getElementById('media-progress-fill').style.width=(mediaElapsed/MEDIA_TOTAL*100)+'%';
+  document.getElementById('media-time').textContent=fmtTime(mediaElapsed)+' / 2:00';
+  const slideIdx=Math.min(5,Math.floor(mediaElapsed/MEDIA_SLIDE_LEN));
+  if(slideIdx!==mediaCurSlide){
+    document.querySelectorAll('.media-slide').forEach(s=>s.classList.remove('active'));
+    document.querySelector('.media-slide[data-i="'+slideIdx+'"]').classList.add('active');
+    document.querySelectorAll('.media-dot').forEach((d,i)=>d.classList.toggle('active',i===slideIdx));
+    mediaCurSlide=slideIdx;
+  }
+}
+function toggleMedia(){
+  const icon=document.getElementById('media-playicon');
+  if(mediaElapsed>=MEDIA_TOTAL){ mediaElapsed=0; mediaCurSlide=-1; updateMediaUI(); }
+  if(mediaRunning){
+    mediaRunning=false;
+    clearInterval(mediaTimer);
+    icon.className='ti ti-player-play-filled';
+  } else {
+    mediaRunning=true;
+    icon.className='ti ti-player-pause-filled';
+    mediaTimer=setInterval(()=>{
+      mediaElapsed+=100;
+      if(mediaElapsed>=MEDIA_TOTAL){
+        mediaElapsed=MEDIA_TOTAL;
+        updateMediaUI();
+        clearInterval(mediaTimer);
+        mediaRunning=false;
+        document.getElementById('media-playicon').className='ti ti-player-play-filled';
+        return;
+      }
+      updateMediaUI();
+    },100);
+  }
+}
+function seekMedia(e){
+  const rect=document.getElementById('media-progress').getBoundingClientRect();
+  const ratio=Math.min(1,Math.max(0,(e.clientX-rect.left)/rect.width));
+  mediaElapsed=ratio*MEDIA_TOTAL;
+  mediaCurSlide=-1;
+  updateMediaUI();
+}
+
+/* ---- Savollar bazasi: har safar sahifa ochilganda 30 tadan 15 tasi tasodifiy tanlanadi ---- */
+const questionPool=[
+  {q:"Qaysi parol eng xavfsiz?",opts:["12345678","maktab2024","Mak@2024!Uz","parolim"],ans:2,exp:"To'g'ri! Katta harf, raqam va belgi bo'lsa parol kuchli bo'ladi."},
+  {q:"'Siz 1 000 000 so'm yutdingiz!' xabar keldi. Nima qilasiz?",opts:["Havolani bosaman","Do'stlarimga yuboraman","E'tibor bermayman va o'chiraman","Javob beraman"],ans:2,exp:"To'g'ri! Bu fishing — yolg'on xabar. Bunday havolalarni hech qachon bosma."},
+  {q:"Sayt manzilida qaysi belgi xavfsizlikni ko'rsatadi?",opts:["www.","http://","https://","@"],ans:2,exp:"To'g'ri! 'https' dagi 's' harfi sayt xavfsiz ekanini bildiradi."},
+  {q:"2FA (ikki bosqichli tasdiqlash) nima?",opts:["Ikki xil parol","Parol + telefonga kod","Ikki browser","Ikki akkount"],ans:1,exp:"To'g'ri! 2FA — paroldan tashqari telefonga kelgan kod bilan tasdiqlash."},
+  {q:"Notanish odamdan ijtimoiy tarmoqda do'stlik so'rovi keldi. Nima qilasiz?",opts:["Qabul qilaman","Qabul qilib rasm ulashaman","Qabul qilmayman","Telefon raqamimni beraman"],ans:2,exp:"To'g'ri! Notanish odamlarni qabul qilma — ular firibgar bo'lishi mumkin."},
+  {q:"Kompyuteringizda antivirus dasturi nima uchun kerak?",opts:["Kompyuterni tezlashtirish uchun","Zararli dasturlardan himoya qilish uchun","Internetni tezlashtirish uchun","Fotosuratlarni saqlash uchun"],ans:1,exp:"To'g'ri! Antivirus zararli dasturlardan himoya qiladi."},
+  {q:"Ijtimoiy tarmoqda profilni 'hammaga ochiq' qilishning xavfi nimada?",opts:["Hech qanday xavf yo'q","Notanishlar shaxsiy ma'lumotlaringizni ko'rishi mumkin","Profil tezroq ochiladi","Do'stlar ko'proq bo'ladi"],ans:1,exp:"To'g'ri! Ochiq profil orqali notanish odamlar ma'lumotlaringizni ko'rishi mumkin."},
+  {q:"Notanish joydan topilgan USB flesh-diskni nima qilish kerak?",opts:["Kompyuteringizga ulaysiz","Uni tekshirmasdan ulamaslik kerak","Do'stingizga berasiz","Ochib ko'rasiz"],ans:1,exp:"To'g'ri! Notanish USB orqali virus yuqishi mumkin."},
+  {q:"Uy Wi-Fi parolini kim bilan ulashish mumkin emas?",opts:["Oila a'zolari","Notanish odamlar","O'zingiz","Uy egasi"],ans:1,exp:"To'g'ri! Wi-Fi parolini notanish odamlarga bermang."},
+  {q:"'Bepul' deb yozilgan shubhali reklama havolasini bossangiz nima bo'lishi mumkin?",opts:["Hech narsa","Virusli sayt ochilishi mumkin","Pul yutasiz","Telefon tezlashadi"],ans:1,exp:"To'g'ri! Shubhali havolalar orqali zararli saytlarga tushib qolish mumkin."},
+  {q:"Elektron pochtadagi noma'lum ilova (attachment) bilan nima qilish kerak?",opts:["Darhol ochish","Ochmaslik va yuboruvchini tekshirish","Do'stlarga forward qilish","Saqlab qo'yish"],ans:1,exp:"To'g'ri! Noma'lum ilovalar orqali viruslar tarqaladi."},
+  {q:"Bir xil parolni hamma saytda ishlatish nima uchun xavfli?",opts:["Xotirlash qiyin","Bitta sayt buzilsa, hammasi xavf ostida qoladi","Parol tez unutiladi","Xavfli emas"],ans:1,exp:"To'g'ri! Bitta parol o'g'irlansa, boshqa akkountlar ham xavf ostida qoladi."},
+  {q:"Telefon orqali bank karta raqamingizni so'rashsa nima qilish kerak?",opts:["Aytib beraman","Hech qachon aytib bermayman","Faqat oxirgi 4 ta raqamni aytaman","Do'stimga aytaman"],ans:1,exp:"To'g'ri! Bank hech qachon karta ma'lumotlarini telefon orqali so'ramaydi."},
+  {q:"Ijtimoiy muhandislik (social engineering) nima?",opts:["Dasturlash usuli","Odamlarni aldab, ma'lumot olish usuli","Ijtimoiy tarmoq turi","Kompyuter virusi"],ans:1,exp:"To'g'ri! Bu — odamlarni aldab, maxfiy ma'lumot olish usuli."},
+  {q:"VPN nima uchun ishlatiladi?",opts:["O'yin tezligini oshirish","Internet ulanishini xavfsiz va maxfiy qilish","Batareyani tejash","Rasmlarni tahrirlash"],ans:1,exp:"To'g'ri! VPN internet ulanishini shifrlab, xavfsizroq qiladi."},
+  {q:"Notanish katta odam sovg'a va'da qilib uchrashuvga chaqirsa nima qilish kerak?",opts:["Uchrashaman","Ota-ona yoki ishonchli kattaga aytaman","Manzilimni beraman","Yolg'iz boraman"],ans:1,exp:"To'g'ri! Bunday holatda darhol ishonchli kattaga xabar bering."},
+  {q:"'Akkountingiz bloklandi, shu havola orqali tasdiqlang' xabari — bu nima?",opts:["Rasmiy xabar","Fishing (firibgarlik) urinishi","Tizim yangilanishi","Reklama"],ans:1,exp:"To'g'ri! Bu — shaxsiy ma'lumot o'g'irlashga qaratilgan fishing urinishi."},
+  {q:"Telefon yoki kompyuterni parol/PIN bilan qulflash nima uchun muhim?",opts:["Chiroyli ko'rinishi uchun","Boshqalar ma'lumotlaringizga kira olmasligi uchun","Batareya tejash uchun","Tezroq ishlashi uchun"],ans:1,exp:"To'g'ri! Qulflash qurilmangizdagi ma'lumotlarni begonalardan himoya qiladi."},
+  {q:"Onlayn xarid qilishda xavfsiz saytni qanday aniqlash mumkin?",opts:["Reklama ko'p bo'lsa","https va rasmiy domen bo'lsa","Rangi chiroyli bo'lsa","Tez ochilsa"],ans:1,exp:"To'g'ri! https va rasmiy, tanilgan domen xavfsizlik belgisi hisoblanadi."},
+  {q:"Ijtimoiy tarmoqda kimdir sizni haqorat qilsa yoki ta'qib qilsa, nima qilish kerak?",opts:["Javob qaytarib haqorat qilish","Bloklash va kattalarga xabar berish","Indamay chidash","Akkountni o'chirish"],ans:1,exp:"To'g'ri! Bloklab, ishonchli kattalarga yoki platforma ma'muriyatiga xabar bering."},
+  {q:"Dasturiy ta'minotni (OS, ilovalar) muntazam yangilab turish nima uchun muhim?",opts:["Yangi funksiyalar uchun","Xavfsizlik zaifliklarini yopish uchun","Tezroq ishlashi uchun","Chiroyli bo'lishi uchun"],ans:1,exp:"To'g'ri! Yangilanishlar ko'pincha xavfsizlik teshiklarini yopadi."},
+  {q:"Ochiq (bepul) Wi-Fi orqali bank ilovasidan foydalanish nima uchun xavfli?",opts:["Internet sekin bo'ladi","Ma'lumotlar ushlab qolinishi (perexvat) mumkin","Batareya tez tugaydi","Ilova ochilmaydi"],ans:1,exp:"To'g'ri! Ochiq Wi-Fi'da ma'lumotlaringiz uchinchi shaxs tomonidan ushlanishi mumkin."},
+  {q:"Kuchli parolda nima bo'lishi shart emas?",opts:["Katta va kichik harflar","Raqamlar","Ismingiz va tug'ilgan yilingiz","Maxsus belgilar"],ans:2,exp:"To'g'ri! Ism va tug'ilgan yil parolni osongina topiladigan qiladi."},
+  {q:"Deepfake (AI yordamida yasalgan soxta video/audio) nima?",opts:["Haqiqiy video","AI yordamida yaratilgan soxta video yoki audio","Videoo'yin turi","Antivirus dasturi"],ans:1,exp:"To'g'ri! Deepfake — sun'iy intellekt yordamida yaratilgan soxta kontent."},
+  {q:"Onlayn o'yinda notanish o'yinchi manzil yoki maktabingizni so'rasa, nima qilish kerak?",opts:["Darhol aytaman","Aytmayman va kattalarga xabar beraman","Faqat ismimni aytaman","Do'st qilib olaman"],ans:1,exp:"To'g'ri! Shaxsiy ma'lumotlarni notanishlarga bermang."},
+  {q:"Telefon yo'qolganda birinchi navbatda nima qilish kerak?",opts:["Hech narsa qilmaslik","Masofadan bloklash va parollarni almashtirish","Yangi telefon sotib olish","Kutish"],ans:1,exp:"To'g'ri! Darhol qurilmani bloklab, muhim parollarni almashtirish kerak."},
+  {q:"Ijtimoiy tarmoqda joylashuvni (lokatsiya) doim yoqib qo'yish xavfliroq, chunki...",opts:["Xavfsiz, muammo yo'q","Sizni jismonan topish mumkin bo'ladi","Faqat foyda beradi","Internetni tezlashtiradi"],ans:1,exp:"To'g'ri! Doimiy lokatsiya orqali sizni jismonan topish mumkin."},
+  {q:"'Https' bilan 'http' o'rtasidagi asosiy farq nima?",opts:["Https tezroq ishlaydi","Https ma'lumotlarni shifrlaydi (xavfsizroq)","Http yangiroq texnologiya","Farqi yo'q"],ans:1,exp:"To'g'ri! Https ma'lumotlar almashinuvini shifrlaydi."},
+  {q:"Kiberbulling (onlayn zo'ravonlik) qurboni bo'lgan do'stingizga qanday yordam berish kerak?",opts:["Uni mazax qilish","Uni tinglab, kattalarga xabar berishga yordam berish","E'tibor bermaslik","Undan uzoqlashish"],ans:1,exp:"To'g'ri! Do'stingizni tinglang va kattalardan yordam so'rashga ko'maklashing."},
+  {q:"Shaxsiy ma'lumotlarni (manzil, maktab, telefon) internetda ochiq joylashtirish nima uchun xavfli?",opts:["Xavfli emas","Firibgarlar va yomon niyatli odamlar foydalanishi mumkin","Do'stlar ko'proq bo'ladi","Mashhur bo'lasiz"],ans:1,exp:"To'g'ri! Bunday ma'lumotlardan yomon niyatli odamlar foydalanishi mumkin."}
+];
+function shuffleArr(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+const questions=shuffleArr([...questionPool]).slice(0,15);
+let cur=0,score=0,answered=false;
+
+function loadQ(){
+  const q=questions[cur];
+  document.getElementById('qq').textContent=(cur+1)+". "+q.q;
+  document.getElementById('qp').textContent="Savol "+(cur+1)+" / "+questions.length+" | To'g'ri: "+score;
+  const opts=document.getElementById('qo');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=o;
+    btn.onclick=()=>answer(i);
+    opts.appendChild(btn);
+  });
+  document.getElementById('qf').className='quiz-feedback';
+  document.getElementById('qf').textContent='';
+  document.getElementById('qnext').style.display='none';
+  answered=false;
+}
+
+function answer(i){
+  if(answered)return;
+  answered=true;
+  const q=questions[cur];
+  const btns=document.querySelectorAll('.quiz-opt');
+  btns[q.ans].classList.add('correct');
+  if(i!==q.ans){btns[i].classList.add('wrong');}
+  else{score++;}
+  const fb=document.getElementById('qf');
+  fb.textContent=i===q.ans?'✓ '+q.exp:'✗ Noto\'g\'ri. '+q.exp;
+  fb.className='quiz-feedback show '+(i===q.ans?'ok':'bad');
+  document.getElementById('qp').textContent="Savol "+(cur+1)+" / "+questions.length+" | To'g'ri: "+score;
+  document.getElementById('qnext').style.display='inline-block';
+  document.getElementById('qnext').textContent=cur===questions.length-1?'Natijani ko\'r':'Keyingi savol';
+}
+
+function nextQ(){
+  cur++;
+  if(cur>=questions.length){
+    document.getElementById('qq').textContent='Test tugadi!';
+    document.getElementById('qo').innerHTML='';
+    const s=score;const t=questions.length;
+    const msg=s===t?'Ajoyib! Siz kiberhavfsizlik bo\'yicha mutaxassisga aylanyapsiz!':s>=3?'Yaxshi! Biroz ko\'proq o\'rgan.':'Davom eting! Saytdagi ma\'lumotlarni o\'qing.';
+    document.getElementById('qf').className='quiz-feedback show ok';
+    document.getElementById('qf').textContent=s+' / '+t+' to\'g\'ri javob. '+msg;
+    document.getElementById('qnext').style.display='none';
+    document.getElementById('qp').textContent='';
+    return;
+  }
+  loadQ();
+}
+
+loadQ();
+</script>
+</body>
+</html>
